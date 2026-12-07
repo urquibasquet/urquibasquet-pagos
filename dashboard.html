@@ -374,6 +374,24 @@
         </table>
       </div>
     </div>
+    <div class="card" style="margin-top:16px;">
+      <div class="card-header">
+        <div class="card-title" style="font-size:13px;">📖 Glosario de columnas</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Columna</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:600;white-space:nowrap;">Fecha</td><td style="color:var(--muted)">Fecha y hora exacta de la llamada a la API (o del resumen mensual histórico)</td></tr>
+            <tr><td style="font-weight:600;white-space:nowrap;">Tipo</td><td style="color:var(--muted)"><strong style="color:var(--text)">extraer_comprobante</strong> = lectura de imagen enviada por WhatsApp · <strong style="color:var(--text)">resumen_historico</strong> = datos cargados manualmente desde el Console de Anthropic</td></tr>
+            <tr><td style="font-weight:600;white-space:nowrap;">Modelo</td><td style="color:var(--muted)">Versión de Claude usada para leer el comprobante (actualmente claude-opus-4-5)</td></tr>
+            <tr><td style="font-weight:600;white-space:nowrap;">Tokens entrada</td><td style="color:var(--muted)">Cantidad de tokens enviados a Claude (texto del prompt + imagen del comprobante). A mayor calidad/tamaño de imagen, más tokens</td></tr>
+            <tr><td style="font-weight:600;white-space:nowrap;">Tokens salida</td><td style="color:var(--muted)">Cantidad de tokens en la respuesta de Claude (el JSON con los datos extraídos). Suele ser pequeño (~70–200 tokens)</td></tr>
+            <tr><td style="font-weight:600;white-space:nowrap;">Costo USD</td><td style="color:var(--muted)">Costo calculado: (tokens entrada ÷ 1.000.000 × $3) + (tokens salida ÷ 1.000.000 × $15). Precios de claude-opus-4-5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <div class="last-update">Actualización automática cada 30 segundos · <span id="last-time">—</span></div>
