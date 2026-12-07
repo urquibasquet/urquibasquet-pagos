@@ -119,6 +119,9 @@
   .bsc-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
   @media (max-width: 700px) {
+    #balance-stats-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+    #api-stats-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+    #balance-btn-wrap { margin-top: 4px; }
     .balance-stats-grid { grid-template-columns: 1fr; gap: 10px; }
     .balance-stat-card { padding: 14px 16px; }
     .bsc-value { font-size: 22px; }
@@ -281,29 +284,29 @@
 
   <!-- TAB 4: BALANCE -->
   <div class="tab-panel" id="tab-balance">
-    <div class="balance-stats-grid">
-      <div class="card balance-stat-card">
+    <div id="balance-stats-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px;">
+      <div class="card" style="padding:18px 20px;">
         <div class="bsc-label">💰 Saldo en Banco</div>
         <div class="bsc-value" id="saldo-banco-display">—</div>
         <div class="bsc-sub" id="saldo-banco-tipo">calculado automáticamente</div>
       </div>
-      <div class="card balance-stat-card">
+      <div class="card" style="padding:18px 20px;">
         <div class="bsc-label">💵 Efectivo</div>
         <div class="bsc-value" style="color:#22c55e" id="efectivo-display">—</div>
         <div class="bsc-sub">cobrado en mano</div>
       </div>
-      <div class="card balance-stat-card">
+      <div class="card" style="padding:18px 20px;">
         <div class="bsc-label">🎯 Cuotas pendientes</div>
         <div class="bsc-value" style="color:#3b82f6" id="potencial-display">—</div>
         <div class="bsc-sub" id="pendientes-sub">calculando...</div>
       </div>
-      <div class="card balance-stat-card">
+      <div class="card" style="padding:18px 20px;">
         <div class="bsc-label">📊 Al día</div>
         <div class="bsc-value" style="color:#f97316" id="porcentaje-display">—</div>
         <div class="bsc-sub" id="porcentaje-sub">socios pagaron este mes</div>
       </div>
     </div>
-    <div style="display:flex;justify-content:flex-end;margin-bottom:16px;">
+    <div id="balance-btn-wrap" style="display:flex;justify-content:flex-end;margin-bottom:16px;">
       <button id="btn-imprimir-balance" onclick="exportarExcel()" style="background:linear-gradient(135deg,#22c55e,#16a34a);color:white;border:none;border-radius:10px;padding:10px 20px;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;cursor:pointer;white-space:nowrap;">🖨️ IMPRIMIR BALANCE</button>
     </div>
     <div class="subtabs-nav" id="balance-subtabs"><div class="loading" style="padding:10px">Cargando meses...</div></div>
@@ -337,23 +340,23 @@
 
   <!-- TAB 6: API USO -->
   <div class="tab-panel" id="tab-apiuso">
-    <div class="balance-stats-grid" style="margin-bottom:20px">
-      <div class="card balance-stat-card">
+    <div id="api-stats-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;">
+      <div class="card" style="padding:18px 20px;">
         <div class="bsc-label">📊 Llamadas totales</div>
         <div class="bsc-value" style="color:#a78bfa" id="api-total-calls">—</div>
         <div class="bsc-sub">comprobantes procesados</div>
       </div>
-      <div class="card balance-stat-card">
+      <div class="card" style="padding:18px 20px;">
         <div class="bsc-label">💸 Costo estimado</div>
         <div class="bsc-value" style="color:#f87171" id="api-costo-total">—</div>
         <div class="bsc-sub">USD acumulado</div>
       </div>
-      <div class="card balance-stat-card">
+      <div class="card" style="padding:18px 20px;">
         <div class="bsc-label">📅 Este mes</div>
         <div class="bsc-value" style="color:#fbbf24" id="api-calls-mes">—</div>
         <div class="bsc-sub" id="api-costo-mes">llamadas este mes</div>
       </div>
-      <div class="card balance-stat-card">
+      <div class="card" style="padding:18px 20px;">
         <div class="bsc-label">🕐 Última llamada</div>
         <div class="bsc-value" style="color:#22c55e;font-size:16px" id="api-ultima">—</div>
         <div class="bsc-sub">fecha/hora</div>
